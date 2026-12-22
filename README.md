@@ -32,7 +32,8 @@ All input data are synthetic workshop fixtures.
 2. Run the Setup cell, then execute Day 01, Day 02, and Day 03 in order.
 3. Confirm all assertions pass and compare counts against the expected targets above.
 
-Final Result (checkpoint )
+
+## 6. Final Result (checkpoint )
 Checked T1.1: PASS Checked T1.2: PASS Checked T1.3: PASS Checked T2.1: PASS Checked T2.2: PASS Checked T2.3: PASS Checked T2.4: PASS Checked T2.5: PASS Checked T3.1: PASS Checked T3.3: PASS Checked T3.4: PASS
 
 Madad technical self-check
