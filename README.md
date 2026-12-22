@@ -32,8 +32,50 @@ All input data are synthetic workshop fixtures.
 2. Run the Setup cell, then execute Day 01, Day 02, and Day 03 in order.
 3. Confirm all assertions pass and compare counts against the expected targets above.
 
+Final Result (checkpoint )
+Checked T1.1: PASS Checked T1.2: PASS Checked T1.3: PASS Checked T2.1: PASS Checked T2.2: PASS Checked T2.3: PASS Checked T2.4: PASS Checked T2.5: PASS Checked T3.1: PASS Checked T3.3: PASS Checked T3.4: PASS
+
+Madad technical self-check
+Checker revision: 2026-12-15 r2. Run: 2026-12-22T14:18:22+00:00 Automatically verified technical points: 65 / 65. Trainer review: 15 additional technical points; not scored here. Administrative points (20), attendance, and the final score out of 100 are not assessed here. This is a self-check of the currently running synthetic project, not an official grade or proof of the submitted commit.
+
+T1.1 · Day 1 / fixture → Bronze — PASS (5/5)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T1.2 · Day 1 / fixture → source and Bronze — PASS (5/5)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T1.3 · Day 1 / query → ETL and ELT — PASS (5/5)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T2.1 · Day 2 / contract → Quarantine — PASS (6/6)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T2.2 · Day 2 / contract → Silver and replay audit — PASS (6/6)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T2.3 · Day 2 / gold → grain and warehouse join — PASS (5/5)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T2.4 · Day 2 / gold → feature cutoff — PASS (7/7)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T2.5 · Day 2 / failtest → quality gate and Gold versions — PASS (6/6)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T3.1 · Day 3 / watch → streaming input and checkpoint — PASS (8/8)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T3.3 · Day 3 / reconcile → independent batch comparison — PASS (6/6)
+PASS: Verified against the expected project evidence.
+PASS: Verified against the expected project evidence.
+T3.4 · Day 3 / reconcile → parity and report — PASS (6/6)
+PASS: Single-request and bulk snapshots agree for O2 and O5.
+PASS: Verified against the expected project evidence.
+
 ## Quick Summary: ETL vs. ELT & Core Fields
 - **ETL vs. ELT:** ETL transforms records before landing, whereas ELT lands raw arrivals first (Bronze) and applies contract validation, deduplication, and snapshot logic downstream (Silver/Audit/Quarantine → Gold).
 - **Core fields:** `arrival_id` tracks each ingestion attempt, `event_id` identifies the logical event for deduplication/conflict checks, `order_id` groups order history, and `event_ts` / `arrival_ts` govern ordering and the `< 09:00:00 UTC` cutoff.
 
 Reference : https://github.com/almiyead-rgb/madad-ae306-data-engineering-labs
+
+SDAIA Link : https://github.com/SDAIAAcademy
