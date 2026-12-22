@@ -9,21 +9,11 @@ All input data are synthetic workshop fixtures.
 - **IDs & timestamps:** `order_id` identifies the order, `event_id` identifies the logical event, and `arrival_id` identifies each ingestion attempt. Event time (when the event occurred) is distinct from arrival/availability time (when it became available to the pipeline).
 - **Grain:** `Silver` stores one event per `event_id`; `Gold` stores one row per eligible order per daily snapshot.
 
-    Batch JSON / File Stream
-            │
-            ▼
-       [ Bronze ]  ──(preserves raw arrivals & source_file)──┐
-            │                                                 ▼
-            ├──▶ [ Silver ]     (1 row / event_id)     [ Audit / Quarantine ]
-            │                                                 │
-            ▼                                                 ▼
-       [ Gold @ 09:00 UTC ]  (1 row / eligible order / day)  [ Rejected / Replays ]
-
+    
 ## 2. Repository Structure
 - `README.md`: Project overview, architecture notes, run steps, and final evidence.
 - `notebooks/Madad.ipynb`: Cumulative Colab notebook covering Days 1–3, assertions, and self-check output.
 
-Notebook: [notebooks/Madad.ipynb](notebooks/Madad.ipynb)
 
 ## 3. Main Steps
 - **DAY 01 — Bronze Landing:** Write raw order events to Delta Bronze while preserving `source_file`. Compare ETL and ELT on the same business question (`12` raw arrivals; both paths return `O1`, `O2`, and `O3`).
@@ -44,3 +34,5 @@ Notebook: [notebooks/Madad.ipynb](notebooks/Madad.ipynb)
 ## Quick Summary: ETL vs. ELT & Core Fields
 - **ETL vs. ELT:** ETL transforms records before landing, whereas ELT lands raw arrivals first (Bronze) and applies contract validation, deduplication, and snapshot logic downstream (Silver/Audit/Quarantine → Gold).
 - **Core fields:** `arrival_id` tracks each ingestion attempt, `event_id` identifies the logical event for deduplication/conflict checks, `order_id` groups order history, and `event_ts` / `arrival_ts` govern ordering and the `< 09:00:00 UTC` cutoff.
+
+## Reference : https://github.com/almiyead-rgb/madad-ae306-data-engineering-labs
