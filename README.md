@@ -35,4 +35,4 @@ All input data are synthetic workshop fixtures.
 - **ETL vs. ELT:** ETL transforms records before landing, whereas ELT lands raw arrivals first (Bronze) and applies contract validation, deduplication, and snapshot logic downstream (Silver/Audit/Quarantine → Gold).
 - **Core fields:** `arrival_id` tracks each ingestion attempt, `event_id` identifies the logical event for deduplication/conflict checks, `order_id` groups order history, and `event_ts` / `arrival_ts` govern ordering and the `< 09:00:00 UTC` cutoff.
 
-## Reference : https://github.com/almiyead-rgb/madad-ae306-data-engineering-labs
+Reference : https://github.com/almiyead-rgb/madad-ae306-data-engineering-labs
