@@ -21,10 +21,11 @@ All input data are synthetic workshop fixtures.
 - **DAY 03 — Stream & Reconcile:** Stream two JSON file drops into Bronze using Spark Structured Streaming with a persistent checkpoint, restart on the same checkpoint, and reconcile with batch (`17 = 12 unique + 3 quarantined + 2 replays`; `5` Gold snapshots; replay reads `0` new rows).
 
 ## 4. Key Technical Notes & Evidence
-- **Contract rejection & recovery:** Malformed, unknown-enum, or conflicting arrivals are isolated in Quarantine without overwriting Silver, and re-runs remain idempotent.
-- **Why `A16` is not a new Silver event:** 
-- **Why `E15` is excluded from the `09:00 UTC` snapshot:** 
-- **Evidence:** Refer to the final self-check cell in `notebooks/Madad.ipynb` (and any saved summary in `evidence/` if included). Runtime data folders, Delta logs, and checkpoints are excluded.
+- **Contract rejection & recovery:** Malformed, unknown-enum, or conflicting arrivals are isolated in Quarantine without overwriting Silver, and re-runs remain idempotent. In the Day 2 shipment-contract test, a deliberate `delivery_before_shipment` violation on `O1` raised `ContractError` before writing to Gold, keeping the prior Delta version intact until targeted reprocessing from Silver.
+- **Why `A16` is not a new Silver event:** `A16` is classified as an `exact_replay` (`position > 1` with a matching business fingerprint for its `event_id`), so `classify()` routes it to `AUDIT` instead of `accepted` (`SILVER`), and `persist_events()` only inserts new accepted events.
+- **Why `E15` is excluded from the `09:00 UTC` snapshot:** `E15` is accepted into `SILVER`, but it occurred before `09:00` and arrived at `10:05`, so `features()` filters it out of the `09:00:00` snapshot under `(event_ts < cutoff) & (arrival_ts < cutoff)`.
+- **Evidence:** Refer to the final self-check cell in `notebooks/Madad.ipynb` (and `run_report.json` if committed). Runtime data folders, Delta logs, and checkpoints are excluded.
+
 
 ## 5. How to Run
 1. Open `notebooks/Madad.ipynb` in a fresh Colab runtime.
